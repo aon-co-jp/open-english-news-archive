@@ -1693,3 +1693,24 @@ Tags: `Egypt` `2026-11`
 
 - (no items / 記事なし)
 
+### Egypt(検索日時 / searched at: 2026-11-28)
+
+Tags: `Egypt` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Russia (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Austria (English)` `2026-11`
+
+- (no items / 記事なし)
+

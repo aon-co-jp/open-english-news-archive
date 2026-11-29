@@ -798,3 +798,24 @@ Tags: `United Kingdom` `2026-11`
 
 - (no items / 記事なし)
 
+### United Kingdom(検索日時 / searched at: 2026-11-28)
+
+Tags: `United Kingdom` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `France (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-11`
+
+- (no items / 記事なし)
+

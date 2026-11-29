@@ -1529,3 +1529,29 @@ Tags: `Germany (English)` `2026-11`
 
 - (no items / 記事なし)
 
+### Myanmar(検索日時 / searched at: 2026-11-28)
+
+Tags: `Myanmar` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `China (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (English)` `2026-11`
+
+- (no items / 記事なし)
+
