@@ -1571,3 +1571,109 @@ Tags: `Tajikistan (English)` `2026-11`
 
 - (no items / 記事なし)
 
+### Myanmar(検索日時 / searched at: 2026-11-30)
+
+Tags: `Myanmar` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Italy (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `South Korea (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Russia (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Egypt (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `France (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Japan (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `South Korea (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Italy (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `China (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (Japanese)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (English)` `2026-11`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (English)` `2026-11`
+
+- (no items / 記事なし)
+
