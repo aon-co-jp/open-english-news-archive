@@ -1963,3 +1963,39 @@ Tags: `Iran` `2026-11`
 
 - (no items / 記事なし)
 
+### Iran(検索日時 / searched at: 2026-12-01)
+
+Tags: `Iran` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (English)` `2026-12`
+
+- (no items / 記事なし)
+

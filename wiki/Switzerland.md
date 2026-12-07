@@ -1294,3 +1294,19 @@ Tags: `Switzerland` `2026-11`
 
 - (no items / 記事なし)
 
+### Switzerland(検索日時 / searched at: 2026-12-01)
+
+Tags: `Switzerland` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+

@@ -1746,3 +1746,19 @@ Tags: `Egypt` `2026-11`
 
 - (no items / 記事なし)
 
+### Egypt(検索日時 / searched at: 2026-12-01)
+
+Tags: `Egypt` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Taiwan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
