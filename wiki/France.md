@@ -1279,3 +1279,24 @@ Tags: `France` `2026-12`
 
 - (no items / 記事なし)
 
+### France(検索日時 / searched at: 2026-12-08)
+
+Tags: `France` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `France (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Russia (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (English)` `2026-12`
+
+- (no items / 記事なし)
+
