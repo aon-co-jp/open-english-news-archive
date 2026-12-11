@@ -1337,3 +1337,49 @@ Tags: `Iran (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Cambodia(検索日時 / searched at: 2026-12-10)
+
+Tags: `Cambodia` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Egypt (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Japan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Austria (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (English)` `2026-12`
+
+- (no items / 記事なし)
+

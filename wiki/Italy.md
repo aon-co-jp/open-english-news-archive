@@ -1389,3 +1389,64 @@ Tags: `Italy` `2026-12`
 
 - (no items / 記事なし)
 
+### Italy(検索日時 / searched at: 2026-12-10)
+
+Tags: `Italy` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `France (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Egypt (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (English)` `2026-12`
+
+- (no items / 記事なし)
+
