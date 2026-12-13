@@ -1797,3 +1797,9 @@ Tags: `Egypt` `2026-12`
 
 - (no items / 記事なし)
 
+### Egypt(検索日時 / searched at: 2026-12-12)
+
+Tags: `Egypt` `2026-12`
+
+- (no items / 記事なし)
+

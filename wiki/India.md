@@ -898,3 +898,44 @@ Tags: `India` `2026-12`
 
 - (no items / 記事なし)
 
+### India(検索日時 / searched at: 2026-12-12)
+
+Tags: `India` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Italy (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Russia (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
