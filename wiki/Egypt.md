@@ -1809,3 +1809,19 @@ Tags: `Egypt` `2026-12`
 
 - (no items / 記事なし)
 
+### Egypt(検索日時 / searched at: 2026-12-14)
+
+Tags: `Egypt` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Egypt (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+

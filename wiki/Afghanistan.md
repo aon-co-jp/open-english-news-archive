@@ -1670,3 +1670,14 @@ Tags: `South Korea (English)` `2026-12`
 
 - (no items / 記事なし)
 
+### Afghanistan(検索日時 / searched at: 2026-12-14)
+
+Tags: `Afghanistan` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Austria (English)` `2026-12`
+
+- (no items / 記事なし)
+
