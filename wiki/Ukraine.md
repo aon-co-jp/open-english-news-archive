@@ -925,3 +925,9 @@ Tags: `Afghanistan (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Ukraine(検索日時 / searched at: 2026-12-15)
+
+Tags: `Ukraine` `2026-12`
+
+- (no items / 記事なし)
+
