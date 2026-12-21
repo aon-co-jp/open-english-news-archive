@@ -1488,3 +1488,69 @@ Tags: `Brazil (English)` `2026-12`
 
 - (no items / 記事なし)
 
+### Switzerland(検索日時 / searched at: 2026-12-20)
+
+Tags: `Switzerland` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Japan (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `China (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `South Korea (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `France (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Italy (English)` `2026-12`
+
+- (no items / 記事なし)
+
