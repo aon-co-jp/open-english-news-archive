@@ -1554,3 +1554,9 @@ Tags: `Italy (English)` `2026-12`
 
 - (no items / 記事なし)
 
+### Switzerland(検索日時 / searched at: 2026-12-21)
+
+Tags: `Switzerland` `2026-12`
+
+- (no items / 記事なし)
+
