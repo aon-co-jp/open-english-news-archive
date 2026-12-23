@@ -997,3 +997,29 @@ Tags: `Ukraine` `2026-12`
 
 - (no items / 記事なし)
 
+### Ukraine(検索日時 / searched at: 2026-12-22)
+
+Tags: `Ukraine` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
