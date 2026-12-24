@@ -110,6 +110,12 @@ function show(key) {
     a.href = it.url; a.textContent = it.title; a.target = "_blank"; a.rel = "noopener noreferrer";
     s.textContent = it.source;
     li.append(a, s);
+    const ja = lang() === "ja", f = document.createElement("small");
+    const link = (href, text) => { const x = document.createElement("a"); x.href = href; x.textContent = text; x.target = "_blank"; x.rel = "noopener noreferrer"; return x; };
+    f.append(ja ? "(開けないとき: " : "(If the link is broken: ",
+      link("https://web.archive.org/web/2/" + it.url, ja ? "保存版" : "Archived copy"), " · ",
+      link("https://www.google.com/search?q=" + encodeURIComponent(it.title), ja ? "見出しで検索" : "Search the headline"), ")");
+    li.append(" ", f);
     return li;
   }));
   history.replaceState(null, "", `?l=${lang()}&c=${$("country").value}&d=${key}`);
