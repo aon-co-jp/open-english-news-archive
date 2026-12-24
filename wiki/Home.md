@@ -1,10 +1,25 @@
-# 国別ニュース / News by country
+# 国別ニュース（1995年〜）
 
-国を選ぶと、その国の言葉で最新と過去のニュースが読めます（Japan は日本語）。
-見出し・日付・配信元・リンクのみを掲載し、毎日自動更新します（出典: Google News RSS）。
+**メニュー / Menu:** [日本語](../news/README.ja.md) | [English](../news/README.en.md)
 
-Pick a country to read current and past news in its language. Headlines, dates, sources and links only, updated daily.
+国を選び、次に年・月・日を選んでください。記事はその国の言葉で表示されます。見出し・日付・配信元・リンクのみ、毎日自動更新（出典: Google News RSS）。2000年より前の記事は少なめです。
 
-**[📅 カレンダーで日付を選んで読む / Calendar viewer](https://aon-co-jp.github.io/open-english-news-archive/)**
+**[📅 カレンダーで日付を選んで読む](https://aon-co-jp.github.io/open-english-news-archive/?l=ja)**
 
-- [🇯🇵 日本 / Japan（日本語）](../news/Japan/README.md)
+- [日本](../news/Japan/README.ja.md)
+- [アフガニスタン](../news/Afghanistan/README.ja.md)
+- [オーストリア](../news/Austria/README.ja.md)
+
+---
+
+# News by country (since 1995)
+
+**メニュー / Menu:** [日本語](../news/README.ja.md) | [English](../news/README.en.md)
+
+Pick a country, then a year, month and day. Articles are shown in that country's language. Headlines, dates, sources and links only, updated daily (source: Google News RSS). Coverage before 2000 is sparse.
+
+**[📅 Calendar viewer](https://aon-co-jp.github.io/open-english-news-archive/?l=en)**
+
+- [Japan](../news/Japan/README.en.md)
+- [Afghanistan](../news/Afghanistan/README.en.md)
+- [Austria](../news/Austria/README.en.md)

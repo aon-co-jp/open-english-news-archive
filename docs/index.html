@@ -21,10 +21,12 @@ small{color:#666}
 <body>
 <h1 id="title"></h1>
 <p>
-<label><span id="lc"></span> <select id="country"></select></label>
+<label><span id="ll">言語 / Language</span> <select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label>
+ <label><span id="lc"></span> <select id="country"></select></label>
 <label><span id="ly"></span> <select id="year"></select></label>
 <label><span id="lm"></span> <select id="month"></select></label>
 <label><span id="ld"></span> <input type="date" id="date"></label>
+ <label><span id="ldn"></span> <select id="dayno"></select></label>
 </p>
 <div id="cal"></div>
 <h2 id="day"></h2>
@@ -46,7 +48,15 @@ const TEXT = {
 const now = new Date();
 let days = {}, picked = "", seq = 0;
 
-const lang = () => $("country").value === "Japan" ? "ja" : "en";
+const lang = () => $("lang").value;
+const JA = ["日本","アフガニスタン","オーストリア","ブラジル","カンボジア","中国","エジプト","フランス","ドイツ","インド","イラン","イスラエル","イタリア","マレーシア","ミャンマー","オランダ","フィリピン","ポーランド","ロシア","南アフリカ","韓国","スペイン","スイス","台湾","タジキスタン","タイ","ウクライナ","イギリス","アメリカ","ベトナム"];
+const countryName = i => lang() === "ja" ? JA[i] : COUNTRIES[i][0].replace(/-/g, " ");
+function dayOptions() {
+  const y = +$("year").value, m = +$("month").value, cur = $("dayno").value;
+  const n = new Date(y, m, 0).getDate();
+  $("dayno").innerHTML = '<option value="">--</option>' + Array.from({length: n}, (_, i) => `<option value="${i + 1}">${i + 1}${lang() === "ja" ? "日" : ""}</option>`).join("");
+  if (+cur <= n) $("dayno").value = cur;
+}
 const unescapeHtml = s => new DOMParser().parseFromString(s, "text/html").documentElement.textContent;
 
 function labels() {
@@ -56,6 +66,9 @@ function labels() {
   $("lc").textContent = t.c; $("ly").textContent = t.y; $("lm").textContent = t.m; $("ld").textContent = t.d;
   for (const o of $("year").options) o.textContent = lang() === "ja" ? o.value + "年" : o.value;
   for (const o of $("month").options) o.textContent = lang() === "ja" ? o.value + "月" : o.value;
+  $("ldn").textContent = lang() === "ja" ? "日" : "Day";
+  [...$("country").options].forEach((o, i) => o.textContent = countryName(i));
+  dayOptions();
 }
 
 function parse(md) {
@@ -85,6 +98,8 @@ function calendar() {
 function show(key) {
   picked = key;
   $("date").value = key;
+  dayOptions();
+  $("dayno").value = +key.slice(8);
   const t = TEXT[lang()], items = days[key] || [];
   const [y, m, d] = key.split("-").map(Number);
   $("day").textContent = lang() === "ja" ? `${y}年${m}月${d}日` : key;
@@ -96,7 +111,7 @@ function show(key) {
     li.append(a, s);
     return li;
   }));
-  history.replaceState(null, "", `?c=${$("country").value}&d=${key}`);
+  history.replaceState(null, "", `?l=${lang()}&c=${$("country").value}&d=${key}`);
   calendar();
 }
 
@@ -129,6 +144,7 @@ for (let m = 1; m <= 12; m++) $("month").add(new Option(m, m));
 
 const q = new URLSearchParams(location.search);
 if (COUNTRIES.some(c => c[0] === q.get("c"))) $("country").value = q.get("c");
+$("lang").value = [q.get("l"), localStorage.getItem("lang"), navigator.language.startsWith("ja") ? "ja" : "en"].find(v => v === "ja" || v === "en");
 
 function go(date) {
   const [y, m] = date.split("-").map(Number);
@@ -136,6 +152,12 @@ function go(date) {
   load(date);
 }
 
+$("lang").onchange = () => {
+  localStorage.setItem("lang", lang());
+  labels();
+  if (picked) show(picked); else { calendar(); $("msg").textContent = TEXT[lang()].none; }
+};
+$("dayno").onchange = e => e.target.value && show(`${$("year").value}-${pad($("month").value)}-${pad(e.target.value)}`);
 $("country").onchange = () => load(picked);
 $("year").onchange = $("month").onchange = () => load();
 $("date").onchange = e => e.target.value && go(e.target.value);

@@ -178,6 +178,49 @@ def backfill_year(c, year):
 VIEWER = "https://aon-co-jp.github.io/open-english-news-archive/"
 
 
+JA_NAMES = dict(zip([c[0] for c in COUNTRIES], ['日本', 'アフガニスタン', 'オーストリア', 'ブラジル', 'カンボジア', '中国', 'エジプト', 'フランス', 'ドイツ', 'インド', 'イラン', 'イスラエル', 'イタリア', 'マレーシア', 'ミャンマー', 'オランダ', 'フィリピン', 'ポーランド', 'ロシア', '南アフリカ', '韓国', 'スペイン', 'スイス', '台湾', 'タジキスタン', 'タイ', 'ウクライナ', 'イギリス', 'アメリカ', 'ベトナム']))
+
+
+def country_name(c, lang):
+    return JA_NAMES[c[0]] if lang == "ja" else c[0].replace("-", " ")
+
+
+def country_page(c, months, latest, lang):
+    ja = lang == "ja"
+    text = [f"# {country_name(c, lang)}{'のニュース' if ja else ' News'}", "",
+            "**メニュー / Menu:** [日本語](README.ja.md) | [English](README.en.md)", "",
+            f"[← {'国一覧' if ja else 'Countries'}](../README.{lang}.md)", "",
+            f"[📅 {'カレンダーで年・月・日を選んで読む' if ja else 'Pick year, month and day in the calendar viewer'}]"
+            f"({VIEWER}?l={lang}&c={c[0]})", "",
+            "## 年・月・日を選ぶ" if ja else "## Pick year, month, day"]
+    years = {}
+    for m in months:
+        years.setdefault(m[:4], []).append(m)
+    for n, (y, ms) in enumerate(years.items()):
+        text += ["", "<details open>" if n == 0 else "<details>",
+                 f"<summary><b>{y}{'年' if ja else ''}</b></summary>", ""]
+        for m in ms:
+            days = sorted({r[0] for r in read(ROOT / c[0] / f"{m}.md").values()})
+            links = " ".join(f"[{int(d[8:])}{'日' if ja else ''}]({m}.md#{day_label(c, d)})" for d in days)
+            name = f"{int(m[5:])}月" if ja else dt.date(2000, int(m[5:]), 1).strftime("%b")
+            text.append(f"- **[{name}]({m}.md)**: {links}")
+        text += ["", "</details>"]
+    text += ["", "## 最新の見出し" if ja else "## Latest headlines", ""] + latest
+    return "\n".join(text) + "\n"
+
+
+def index_page(index, lang, prefix):
+    ja = lang == "ja"
+    head = ["# 国別ニュース（1995年〜）" if ja else "# News by country (since 1995)", "",
+            f"**メニュー / Menu:** [日本語]({prefix}README.ja.md) | [English]({prefix}README.en.md)", "",
+            ("国を選び、次に年・月・日を選んでください。記事はその国の言葉で表示されます。"
+             "見出し・日付・配信元・リンクのみ、毎日自動更新（出典: Google News RSS）。2000年より前の記事は少なめです。") if ja else
+            ("Pick a country, then a year, month and day. Articles are shown in that country's language. "
+             "Headlines, dates, sources and links only, updated daily (source: Google News RSS). Coverage before 2000 is sparse."), "",
+            f"**[📅 {'カレンダーで日付を選んで読む' if ja else 'Calendar viewer'}]({VIEWER}?l={lang})**", ""]
+    return "\n".join(head + [f"- [{country_name(c, lang)}]({prefix}{c[0]}/README.{lang}.md)" for c in index]) + "\n"
+
+
 def pages():
     index = []
     for c in COUNTRIES:
@@ -189,47 +232,20 @@ def pages():
             latest += sorted(read(ROOT / c[0] / f"{m}.md").values(), reverse=True)
             if len(latest) >= 50:
                 break
-        ja = c[0] == "Japan"
-        title = "日本のニュース" if ja else f"{c[1]} News"
-        back = "[← 国一覧](../README.md)" if ja else "[← Countries / 国一覧](../README.md)"
-        text = [f"# {title}", "", back, "",
-                "## 最新の見出し" if ja else "## Latest headlines", ""]
-        text += [r[2] for r in latest[:50]]
-        text[4:4] = [f"[📅 カレンダーで年・月・日を選んで読む]({VIEWER}?c={c[0]})" if ja
-                     else f"[📅 Open the calendar viewer]({VIEWER}?c={c[0]})", ""]
-        text += ["", '<a name="calendar"></a>', "",
-                 "## 年・月・日を選ぶ" if ja else "## Pick year, month, day / 西暦・月・日を選ぶ"]
-        years = {}
-        for m in months:
-            years.setdefault(m[:4], []).append(m)
-        for n, (y, ms) in enumerate(years.items()):
-            text += ["", "<details open>" if n == 0 else "<details>",
-                     f"<summary><b>{y}{'年' if ja else ''}</b></summary>", ""]
-            for m in ms:
-                days = sorted({r[0] for r in read(ROOT / c[0] / f"{m}.md").values()})
-                links = " ".join(
-                    f"[{int(d[8:])}]({m}.md#{day_label(c, d)})" for d in days)
-                name = f"{int(m[5:])}月" if ja else m
-                text.append(f"- **[{name}]({m}.md)**: {links}")
-            text += ["", "</details>"]
-        (ROOT / c[0] / "README.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+        latest = [r[2] for r in latest[:50]]
+        for lang in ("ja", "en"):
+            (ROOT / c[0] / f"README.{lang}.md").write_text(country_page(c, months, latest, lang), encoding="utf-8")
+        default = "ja" if c[0] == "Japan" else "en"
+        (ROOT / c[0] / "README.md").write_text(country_page(c, months, latest, default), encoding="utf-8")
         index.append(c)
 
-    def listing(prefix):
-        return "\n".join(
-            f"- [{'🇯🇵 日本 / Japan（日本語）' if c[0] == 'Japan' else c[0].replace('-', ' ') + ' / ' + c[1]}]"
-            f"({prefix}{c[0]}/README.md)" for c in index)
-
-    intro = ("# 国別ニュース / News by country\n\n"
-             "国を選ぶと、その国の言葉で最新と過去のニュースが読めます（Japan は日本語）。\n"
-             "見出し・日付・配信元・リンクのみを掲載し、毎日自動更新します（出典: Google News RSS）。\n\n"
-             "Pick a country to read current and past news in its language. "
-             "Headlines, dates, sources and links only, updated daily.\n\n"
-             f"**[📅 カレンダーで日付を選んで読む / Calendar viewer]({VIEWER})**\n\n")
-    (ROOT / "README.md").write_text(intro + listing("") + "\n", encoding="utf-8")
+    for lang in ("ja", "en"):
+        (ROOT / f"README.{lang}.md").write_text(index_page(index, lang, ""), encoding="utf-8")
+    both = lambda prefix: index_page(index, "ja", prefix) + "\n---\n\n" + index_page(index, "en", prefix)
+    (ROOT / "README.md").write_text(both(""), encoding="utf-8")
     wiki = pathlib.Path("wiki/Home.md")
     if wiki.parent.is_dir():
-        wiki.write_text(intro + listing("../news/") + "\n", encoding="utf-8")
+        wiki.write_text(both("../news/"), encoding="utf-8")
 
 
 def main():
@@ -256,7 +272,8 @@ def main():
     for c in COUNTRIES:
         if a.only and c[0] != a.only:
             continue
-        items = feed(c) + feed(c, f"{c[5]} when:2d")
+        # Tajikistan has no own Google News edition: the top feed would be Russia's
+        items = ([] if c[0] == "Tajikistan" else feed(c)) + feed(c, f"{c[5]} when:2d")
         got += len(items)
         save(c, items)
         backfill(c, a.backfill_months)
