@@ -5,6 +5,8 @@ open-english が集めた各国のニュースの**見出しとリンクのみ**
 
 Headlines and links only, one page per country under `wiki/`. Excerpts of third-party articles are intentionally excluded for copyright reasons.
 
+📅 [ニュースをカレンダーで読む / Read the news by date](https://aon-co-jp.github.io/open-english-news-archive/)
+
 索引 / Index: [wiki/Home.md](wiki/Home.md)
 
 ## API 方針: REST 全廃・gRPC / Connect へ (2026-11-04)

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ニュースアーカイブ / News Archive</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.6;color:#1b1b1b;background:#fff}
+h1{font-size:1.3rem}
+label{display:inline-block;margin:0 12px 8px 0}
+select,input,button{font:inherit;padding:4px 6px}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+#cal b{text-align:center;font-size:.85rem}
+#cal button{padding:8px 0;border:1px solid #0969da;background:#ddf4ff;border-radius:6px;cursor:pointer}
+#cal button:disabled{border-color:#ddd;background:#f6f6f6;color:#aaa;cursor:default}
+#cal button[aria-pressed=true]{background:#0969da;color:#fff}
+li{margin-bottom:8px}
+small{color:#666}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p>
+<label><span id="lc"></span> <select id="country"></select></label>
+<label><span id="ly"></span> <select id="year"></select></label>
+<label><span id="lm"></span> <select id="month"></select></label>
+<label><span id="ld"></span> <input type="date" id="date"></label>
+</p>
+<div id="cal"></div>
+<h2 id="day"></h2>
+<p id="msg"></p>
+<ul id="list"></ul>
+<p><a href="https://github.com/aon-co-jp/open-english-news-archive">GitHub</a></p>
+<script>
+const COUNTRIES = [["Japan", "日本 / Japan"], ["Afghanistan", "Afghanistan"], ["Austria", "Österreich / Austria"], ["Brazil", "Brasil / Brazil"], ["Cambodia", "Cambodia"], ["China", "中国 / China"], ["Egypt", "مصر / Egypt"], ["France", "France"], ["Germany", "Deutschland / Germany"], ["India", "India"], ["Iran", "ایران / Iran"], ["Israel", "ישראל / Israel"], ["Italy", "Italia / Italy"], ["Malaysia", "Malaysia"], ["Myanmar", "Myanmar"], ["Netherlands", "Nederland / Netherlands"], ["Philippines", "Philippines"], ["Poland", "Polska / Poland"], ["Russia", "Россия / Russia"], ["South-Africa", "South Africa"], ["South-Korea", "한국 / South Korea"], ["Spain", "España / Spain"], ["Switzerland", "Schweiz / Switzerland"], ["Taiwan", "台灣 / Taiwan"], ["Tajikistan", "Таджикистан / Tajikistan"], ["Thailand", "ประเทศไทย / Thailand"], ["Ukraine", "Україна / Ukraine"], ["United-Kingdom", "United Kingdom"], ["United-States", "United States"], ["Vietnam", "Việt Nam / Vietnam"]];
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const BASE = local ? "../news/" : "https://raw.githubusercontent.com/aon-co-jp/open-english-news-archive/main/news/";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const TEXT = {
+  ja: {title:"ニュースアーカイブ（日付で読む）", c:"国", y:"西暦", m:"月", d:"日付", week:"日月火水木金土",
+       loading:"読み込み中…", none:"この月のニュースはまだありません。", noday:"この日のニュースはありません。", err:"読み込みに失敗しました。"},
+  en: {title:"News Archive (read by date)", c:"Country", y:"Year", m:"Month", d:"Date", week:["Su","Mo","Tu","We","Th","Fr","Sa"],
+       loading:"Loading…", none:"No news for this month yet.", noday:"No news for this day.", err:"Failed to load."}
+};
+const now = new Date();
+let days = {}, picked = "", seq = 0;
+
+const lang = () => $("country").value === "Japan" ? "ja" : "en";
+const unescapeHtml = s => new DOMParser().parseFromString(s, "text/html").documentElement.textContent;
+
+function labels() {
+  const t = TEXT[lang()];
+  document.documentElement.lang = lang();
+  $("title").textContent = t.title;
+  $("lc").textContent = t.c; $("ly").textContent = t.y; $("lm").textContent = t.m; $("ld").textContent = t.d;
+  for (const o of $("year").options) o.textContent = lang() === "ja" ? o.value + "年" : o.value;
+  for (const o of $("month").options) o.textContent = lang() === "ja" ? o.value + "月" : o.value;
+}
+
+function parse(md) {
+  const out = {};
+  for (const line of md.split(/\r?\n/)) {
+    const m = line.match(/^- (\d{4}-\d{2}-\d{2}) \[(.*)\]\((https:\/\/\S+)\)(.*)$/);
+    if (m) (out[m[1]] ||= []).push({title: unescapeHtml(m[2]), url: m[3], source: unescapeHtml(m[4])});
+  }
+  return out;
+}
+
+function calendar() {
+  const y = +$("year").value, m = +$("month").value, t = TEXT[lang()], cal = $("cal");
+  cal.replaceChildren();
+  for (const w of t.week) { const b = document.createElement("b"); b.textContent = w; cal.append(b); }
+  for (let i = new Date(y, m - 1, 1).getDay(); i > 0; i--) cal.append(document.createElement("span"));
+  for (let d = 1, last = new Date(y, m, 0).getDate(); d <= last; d++) {
+    const key = `${y}-${pad(m)}-${pad(d)}`, b = document.createElement("button");
+    b.textContent = d;
+    b.disabled = !days[key];
+    b.setAttribute("aria-pressed", key === picked);
+    b.onclick = () => show(key);
+    cal.append(b);
+  }
+}
+
+function show(key) {
+  picked = key;
+  $("date").value = key;
+  const t = TEXT[lang()], items = days[key] || [];
+  const [y, m, d] = key.split("-").map(Number);
+  $("day").textContent = lang() === "ja" ? `${y}年${m}月${d}日` : key;
+  $("msg").textContent = items.length ? "" : Object.keys(days).length ? t.noday : t.none;
+  $("list").replaceChildren(...items.map(it => {
+    const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small");
+    a.href = it.url; a.textContent = it.title; a.target = "_blank"; a.rel = "noopener noreferrer";
+    s.textContent = it.source;
+    li.append(a, s);
+    return li;
+  }));
+  history.replaceState(null, "", `?c=${$("country").value}&d=${key}`);
+  calendar();
+}
+
+// Load the selected month, then show `want` or else the newest day with news.
+async function load(want) {
+  const my = ++seq, y = $("year").value, m = pad($("month").value);
+  labels();
+  days = {}; picked = ""; calendar();
+  $("list").replaceChildren(); $("day").textContent = "";
+  $("msg").textContent = TEXT[lang()].loading;
+  let found = {};
+  try {
+    const r = await fetch(`${BASE}${$("country").value}/${y}-${m}.md`, {cache: "no-cache"});
+    if (r.ok) found = parse(await r.text());
+    else if (r.status !== 404) throw new Error(r.status);
+  } catch {
+    if (my === seq) $("msg").textContent = TEXT[lang()].err;
+    return;
+  }
+  if (my !== seq) return;
+  days = found;
+  const key = want || Object.keys(days).sort().pop();
+  if (key) show(key);
+  else { $("msg").textContent = TEXT[lang()].none; calendar(); }
+}
+
+for (const [folder, label] of COUNTRIES) $("country").add(new Option(label, folder));
+for (let y = now.getFullYear(); y >= 1995; y--) $("year").add(new Option(y, y));
+for (let m = 1; m <= 12; m++) $("month").add(new Option(m, m));
+
+const q = new URLSearchParams(location.search);
+if (COUNTRIES.some(c => c[0] === q.get("c"))) $("country").value = q.get("c");
+
+function go(date) {
+  const [y, m] = date.split("-").map(Number);
+  $("year").value = y; $("month").value = m;
+  load(date);
+}
+
+$("country").onchange = () => load(picked);
+$("year").onchange = $("month").onchange = () => load();
+$("date").onchange = e => e.target.value && go(e.target.value);
+
+const asked = q.get("d") || "";
+if (/^\d{4}-\d{2}-\d{2}$/.test(asked)) go(asked);
+else { $("year").value = now.getFullYear(); $("month").value = now.getMonth() + 1; load(); }
+</script>
+</body>
+</html>

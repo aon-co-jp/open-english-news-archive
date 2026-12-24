@@ -1,0 +1,107 @@
+name: country news
+
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill_months:
+        description: "Recent months to fill"
+        default: "0"
+      from_year:
+        description: "Back up every year from this one (e.g. 1995)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: country-news-${{ inputs.from_year && 'history' || 'daily' }}
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: ${{ !inputs.from_year }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        env:
+          MONTHS: ${{ inputs.backfill_months || '1' }}
+        run: python3 scripts/news.py --backfill-months "$MONTHS"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news
+          if [ -f wiki/Home.md ]; then git add wiki/Home.md; fi
+          git diff --cached --quiet && exit 0
+          git commit -qm "news: daily country headlines"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase --autostash -X theirs && git push -q && exit 0
+            sleep 20
+          done
+          exit 1
+
+  list:
+    if: ${{ inputs.from_year }}
+    runs-on: ubuntu-latest
+    outputs:
+      countries: ${{ steps.l.outputs.countries }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "countries=$(python3 scripts/news.py --list)" >> "$GITHUB_OUTPUT"
+
+  backfill:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        country: ${{ fromJSON(needs.list.outputs.countries) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect year by year, pushing each year
+        env:
+          COUNTRY: ${{ matrix.country }}
+          FROM: ${{ inputs.from_year }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failed=0
+          for y in $(seq "$(date +%Y)" -1 "$FROM"); do
+            python3 scripts/news.py --only "$COUNTRY" --year "$y" || failed=1
+            git add "news/$COUNTRY" 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -qm "news: $COUNTRY $y"
+              pushed=0
+              for i in 1 2 3 4 5 6; do
+                if git pull -q --rebase --autostash -X theirs && git push -q; then pushed=1; break; fi
+                sleep $((RANDOM % 30 + 10))
+              done
+              [ "$pushed" = 1 ] || failed=1
+            fi
+            [ "$failed" = 0 ] || break
+          done
+          exit $failed
+
+  pages:
+    needs: backfill
+    if: ${{ always() && inputs.from_year }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          python3 scripts/news.py --pages-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news wiki/Home.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "news: update indexes"
+          git pull -q --rebase --autostash -X theirs && git push -q

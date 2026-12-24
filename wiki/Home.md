@@ -1,40 +1,10 @@
-# open-english ニュースアーカイブ 索引 / News Archive Index
+# 国別ニュース / News by country
 
-国別ページ(Wikipedia風)。 / One page per country.
+国を選ぶと、その国の言葉で最新と過去のニュースが読めます（Japan は日本語）。
+見出し・日付・配信元・リンクのみを掲載し、毎日自動更新します（出典: Google News RSS）。
 
-## 国一覧 / Countries
+Pick a country to read current and past news in its language. Headlines, dates, sources and links only, updated daily.
 
-- [Afghanistan](wiki/Afghanistan.md)
-- [Austria](wiki/Austria.md)
-- [Brazil](wiki/Brazil.md)
-- [Cambodia](wiki/Cambodia.md)
-- [China](wiki/China.md)
-- [Egypt](wiki/Egypt.md)
-- [France](wiki/France.md)
-- [Germany](wiki/Germany.md)
-- [India](wiki/India.md)
-- [Iran](wiki/Iran.md)
-- [Israel](wiki/Israel.md)
-- [Italy](wiki/Italy.md)
-- [Japan](wiki/Japan.md)
-- [jp](wiki/jp.md)
-- [JP](wiki/JP.md)
-- [Malaysia](wiki/Malaysia.md)
-- [Myanmar](wiki/Myanmar.md)
-- [Netherlands](wiki/Netherlands.md)
-- [Philippines](wiki/Philippines.md)
-- [Poland](wiki/Poland.md)
-- [Russia](wiki/Russia.md)
-- [South Africa](wiki/South Africa.md)
-- [South Korea](wiki/South Korea.md)
-- [Spain](wiki/Spain.md)
-- [Switzerland](wiki/Switzerland.md)
-- [Taiwan](wiki/Taiwan.md)
-- [Tajikistan](wiki/Tajikistan.md)
-- [Thailand](wiki/Thailand.md)
-- [Ukraine](wiki/Ukraine.md)
-- [United Kingdom](wiki/United Kingdom.md)
-- [United+Kingdom](wiki/United+Kingdom.md)
-- [United States](wiki/United States.md)
-- [United+States](wiki/United+States.md)
-- [Vietnam](wiki/Vietnam.md)
+**[📅 カレンダーで日付を選んで読む / Calendar viewer](https://aon-co-jp.github.io/open-english-news-archive/)**
+
+- [🇯🇵 日本 / Japan（日本語）](../news/Japan/README.md)
