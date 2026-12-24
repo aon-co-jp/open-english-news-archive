@@ -50,7 +50,8 @@ let days = {}, picked = "", seq = 0;
 
 const lang = () => $("lang").value;
 const JA = ["日本","アフガニスタン","オーストリア","ブラジル","カンボジア","中国","エジプト","フランス","ドイツ","インド","イラン","イスラエル","イタリア","マレーシア","ミャンマー","オランダ","フィリピン","ポーランド","ロシア","南アフリカ","韓国","スペイン","スイス","台湾","タジキスタン","タイ","ウクライナ","イギリス","アメリカ","ベトナム"];
-const countryName = i => lang() === "ja" ? JA[i] : COUNTRIES[i][0].replace(/-/g, " ");
+const NATIVE = ["日本","افغانستان","Österreich","Brasil","កម្ពុជា","中国","مصر","France","Deutschland","भारत","ایران","ישראל","Italia","Malaysia","မြန်မာ","Nederland","Pilipinas","Polska","Россия","South Africa","한국","España","Schweiz","臺灣","Тоҷикистон","ประเทศไทย","Україна","United Kingdom","United States","Việt Nam"];
+const countryName = i => [...new Set([COUNTRIES[i][0].replace(/-/g, " "), JA[i], NATIVE[i]])].join(" / ");
 function dayOptions() {
   const y = +$("year").value, m = +$("month").value, cur = $("dayno").value;
   const n = new Date(y, m, 0).getDate();
@@ -138,7 +139,7 @@ async function load(want) {
   else { $("msg").textContent = TEXT[lang()].none; calendar(); }
 }
 
-for (const [folder, label] of COUNTRIES) $("country").add(new Option(label, folder));
+COUNTRIES.forEach(([folder], i) => $("country").add(new Option(countryName(i), folder)));
 for (let y = now.getFullYear(); y >= 1995; y--) $("year").add(new Option(y, y));
 for (let m = 1; m <= 12; m++) $("month").add(new Option(m, m));
 
