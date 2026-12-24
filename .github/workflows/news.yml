@@ -54,8 +54,30 @@ jobs:
       - id: l
         run: echo "countries=$(python3 scripts/news.py --list)" >> "$GITHUB_OUTPUT"
 
-  backfill:
+  # This year for every country first, so no country stays empty while old years are filled.
+  recent:
     needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Current year, all countries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failed=0
+          for c in $(python3 scripts/news.py --list | python3 -c 'import json,sys; print(*json.load(sys.stdin))'); do
+            python3 scripts/news.py --only "$c" --year "$(date +%Y)" || failed=1
+            git add "news/$c" 2>/dev/null || true
+            git diff --cached --quiet && continue
+            git commit -qm "news: $c current year"
+            git pull -q --rebase --autostash -X theirs && git push -q || failed=1
+          done
+          exit $failed
+
+  backfill:
+    needs: [list, recent]
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
