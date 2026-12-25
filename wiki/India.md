@@ -1070,3 +1070,14 @@ Tags: `Brazil (English)` `2026-12`
 
 - (no items / 記事なし)
 
+### India(検索日時 / searched at: 2026-12-24)
+
+Tags: `India` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `France (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+

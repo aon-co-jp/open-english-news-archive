@@ -1400,3 +1400,9 @@ Tags: `Germany (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Philippines(検索日時 / searched at: 2026-12-24)
+
+Tags: `Philippines` `2026-12`
+
+- (no items / 記事なし)
+

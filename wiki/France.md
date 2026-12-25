@@ -1460,3 +1460,19 @@ Tags: `Russia (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### France(検索日時 / searched at: 2026-12-24)
+
+Tags: `France` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+
