@@ -1905,3 +1905,19 @@ Tags: `Egypt` `2026-12`
 
 - (no items / 記事なし)
 
+### Egypt(検索日時 / searched at: 2026-12-25)
+
+Tags: `Egypt` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (English)` `2026-12`
+
+- (no items / 記事なし)
+
