@@ -1904,3 +1904,29 @@ Tags: `Taiwan (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Tajikistan(検索日時 / searched at: 2026-12-28)
+
+Tags: `Tajikistan` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `France (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Myanmar (English)` `2026-12`
+
+- (no items / 記事なし)
+
