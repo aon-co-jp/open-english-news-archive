@@ -2291,3 +2291,19 @@ Tags: `Ukraine (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Iran(検索日時 / searched at: 2026-12-29)
+
+Tags: `Iran` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Iran (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Tajikistan (English)` `2026-12`
+
+- (no items / 記事なし)
+

@@ -1825,3 +1825,39 @@ Tags: `Afghanistan` `2026-12`
 
 - (no items / 記事なし)
 
+### Afghanistan(検索日時 / searched at: 2026-12-29)
+
+Tags: `Afghanistan` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Russia (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Germany (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Switzerland (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Brazil (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Ukraine (English)` `2026-12`
+
+- (no items / 記事なし)
+
