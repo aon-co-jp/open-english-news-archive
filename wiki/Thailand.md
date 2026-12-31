@@ -1378,3 +1378,19 @@ Tags: `Thailand` `2026-12`
 
 - (no items / 記事なし)
 
+### Thailand(検索日時 / searched at: 2026-12-30)
+
+Tags: `Thailand` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Thailand (English)` `2026-12`
+
+- (no items / 記事なし)
+
+
+Tags: `Afghanistan (Japanese)` `2026-12`
+
+- (no items / 記事なし)
+
