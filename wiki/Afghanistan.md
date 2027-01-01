@@ -1877,3 +1877,9 @@ Tags: `South Korea (Japanese)` `2026-12`
 
 - (no items / 記事なし)
 
+### Afghanistan(検索日時 / searched at: 2026-12-31)
+
+Tags: `Afghanistan` `2026-12`
+
+- (no items / 記事なし)
+
